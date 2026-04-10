@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>School Management</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+
+<div class="layout">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-logo"><i class="fa-solid fa-school"></i></div>
+      <span>SchoolAdmin</span>
+    </div>
+    <nav>
+      <a class="nav-item active" onclick="showSection('classes', this)">
+        <i class="fa-solid fa-chalkboard"></i> Classes
+      </a>
+      <a class="nav-item" onclick="showSection('students', this)">
+        <i class="fa-solid fa-user-graduate"></i> Students
+      </a>
+      <a class="nav-item" onclick="showSection('teachers', this)">
+        <i class="fa-solid fa-person-chalkboard"></i> Teachers
+      </a>
+    </nav>
+  </aside>
+
+  <!-- MAIN AREA -->
+  <div class="main">
+
+    <!-- TOPBAR -->
+    <header class="topbar">
+      <h2 id="pageTitle">Classes</h2>
+      <div class="topbar-right">
+        <div class="admin-chip">
+          <div class="admin-avatar"><i class="fa-solid fa-user"></i></div>
+          <span id="adminLabel"></span>
+        </div>
+        <button onclick="logout()"><i class="fa-solid fa-right-from-bracket"></i> Logout</button>
+      </div>
+    </header>
+
+    <!-- PAGE CONTENT -->
+    <div class="content">
+
+      <!-- CLASSES -->
+      <section id="sec-classes" class="section active">
+
+        <div class="stats-row">
+          <div class="stat-box blue">
+            <div class="stat-num" id="stat-classes">0</div>
+            <div class="stat-lbl">Classes</div>
+          </div>
+          <div class="stat-box green">
+            <div class="stat-num" id="stat-students">0</div>
+            <div class="stat-lbl">Students</div>
+          </div>
+          <div class="stat-box orange">
+            <div class="stat-num" id="stat-teachers">0</div>
+            <div class="stat-lbl">Teachers</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>New Class</h3>
+          <div class="form-row">
+            <input type="text" id="className" placeholder="Class name — e.g. P6" />
+            <button onclick="addClass()">+ Add Class</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <table>
+            <thead>
+              <tr>
+                <th>Class Name</th>
+                <th>Assigned Teacher</th>
+                <th>Students</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="classBody"></tbody>
+          </table>
+        </div>
+
+      </section>
+
+      <!-- STUDENTS -->
+      <section id="sec-students" class="section">
+
+        <div class="card">
+          <h3>New Student</h3>
+          <div class="form-row">
+            <input type="text" id="studentName" placeholder="Full name" />
+            <input type="number" id="studentAge" placeholder="Age" min="3" max="25" style="max-width:100px" />
+            <select id="studentClass">
+              <option value="">Assign to class</option>
+            </select>
+            <button onclick="addStudent()">+ Add Student</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <table>
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Age</th>
+                <th>Class</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="studentBody"></tbody>
+          </table>
+        </div>
+
+      </section>
+
+      <!-- TEACHERS -->
+      <section id="sec-teachers" class="section">
+
+        <div class="card">
+          <h3>New Teacher</h3>
+          <div class="form-row">
+            <input type="text" id="teacherName" placeholder="Full name" />
+            <input type="text" id="teacherSubject" placeholder="Subject" />
+            <select id="teacherClass">
+              <option value="">Assign to class</option>
+            </select>
+            <button onclick="addTeacher()">+ Add Teacher</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <table>
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Subject</th>
+                <th>Class</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="teacherBody"></tbody>
+          </table>
+        </div>
+
+      </section>
+
+    </div><!-- /content -->
+  </div><!-- /main -->
+</div><!-- /layout -->
+
+<script src="js/app.js"></script>
+</body>
+</html>

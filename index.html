@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>School Admin — Login</title>
+  <link rel="stylesheet" href="css/login.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+
+  <div class="page">
+    <div class="card">
+      <div class="logo"><i class="fa-solid fa-school"></i></div>
+      <h2>School Management</h2>
+      <p class="sub">Admin Portal</p>
+      <input type="text" id="uname" placeholder="Username" autocomplete="off" />
+      <input type="password" id="upass" placeholder="Password"
+             onkeydown="if(event.key==='Enter') doLogin()" />
+      <button onclick="doLogin()">Sign In</button>
+    </div>
+  </div>
+
+  <script>
+    if (sessionStorage.getItem('loggedIn')) window.location.href = 'app.html';
+
+    function doLogin() {
+      var u = document.getElementById('uname').value.trim();
+      var p = document.getElementById('upass').value.trim();
+      if (!u || !p) { alert('Please fill in both fields.'); return; }
+      sessionStorage.setItem('loggedIn', '1');
+      sessionStorage.setItem('adminName', u);
+      window.location.href = 'app.html';
+    }
+  </script>
+
+</body>
+</html>
